@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section('style')
-    <link rel="stylesheet" href="{{ url('public/plugins/select2/css/select2.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('plugins/select2/css/select2.min.css') }}">
     <style type="text/css">
         .select2-container .select2-selection--single {
             height: 40px;
@@ -74,8 +74,8 @@
 @endsection
 
 @section('script')
-    <script src="{{ url('public/plugins/summernote/summernote-bs4.min.js') }}"></script>
-    <script src="{{ url('public/plugins/select2/js/select2.full.min.js') }}"></script>
+    <script src="{{ asset('plugins/summernote/summernote-bs4.min.js') }}"></script>
+    <script src="{{ asset('plugins/select2/js/select2.full.min.js') }}"></script>
 
     <script type="text/javascript">
         $(function() {

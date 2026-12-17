@@ -103,52 +103,7 @@ class User extends Authenticatable
         return $return;
     }
 
-    // static public function getTeacher()
-    // {
-    //     $return = self::select('users.*')
-    //         ->where('users.user_type', '=', 2)
-    //         ->where('users.is_delete', '=', 0);
 
-    //     // Get the search term
-    //     $search = request()->get('search');
-    //     if (!empty($search)) {
-    //         $return = $return->where(function ($query) use ($search) {
-    //             // Search the full name (name + last_name)
-    //             $query->Where(DB::raw('LOWER(CONCAT(users.name, " ", users.last_name))'), 'like', '%' . strtolower($search) . '%');
-
-    //             // Dynamically search across other columns in the users table
-    //             $columns = DB::getSchemaBuilder()->getColumnListing('users');
-    //             foreach ($columns as $column) {
-    //                 if (in_array($column, ['id', 'created_at', 'updated_at', 'name', 'last_name', 'email'])) {
-    //                     continue;
-    //                 }
-
-    //                 $query->orWhere(DB::raw('LOWER(users.' . $column . ')'), 'like', '%' . strtolower($search) . '%');
-    //             }
-    //         });
-    //     }
-
-    //     // Additional filters
-    //     if (request()->has('status') && request()->get('status') !== '') {
-    //         $return = $return->where('users.status', '=', request()->get('status'));
-    //     }
-
-
-    //     if (!empty(request()->get('gender'))) {
-    //         $return = $return->where('users.gender', '=', request()->get('gender'));
-    //     }
-
-    //     if (!empty(Request()->get('admission_date'))) {
-    //         $return = $return->whereDate('users.admission_date', '=', request()->get('admission_date'));
-    //     }
-
-    //     // Pagination
-
-    //     $return = $return->orderBy('users.id', 'desc')
-    //         ->Paginate(3);
-
-    //     return $return;
-    // }
 
     static public function getTeacher()
     {
@@ -216,8 +171,6 @@ class User extends Authenticatable
             ->orderBy('users.id', 'desc')
             ->get();
     }
-
-
 
     static public function getStudent()
     {
@@ -378,95 +331,6 @@ class User extends Authenticatable
             ->distinct()
             ->pluck('religion'); // Get unique religions
     }
-    //     static public function getParent()
-    // {
-    //     $return = self::select('parent.*')
-    //             ->where('is_delete', '=', 0);
-
-
-
-    //             // Get the search term
-    //             $search = request()->get('search');
-    //             if (!empty($search)) {
-    //                 $return = $return->where(function($query) use ($search) {
-    //                     // Search the full name (name + last_name)
-    //                     $query->orWhere(DB::raw('LOWER(CONCAT(parent.name, " ", parent.last_name))'), 'like', '%' . strtolower($search) . '%');
-
-
-
-    //                     // Dynamically search across other columns in the users table
-    //                     $columns = DB::getSchemaBuilder()->getColumnListing('parent');  // Get all column names of the 'users' table
-    //                     foreach ($columns as $column) {
-    //                         // Skip columns like 'id', 'created_at', 'updated_at', 'name', 'last_name'
-    //                         if (in_array($column, ['id', 'created_at', 'updated_at', 'name', 'last_name'])) {
-    //                             continue;
-    //                         }
-
-    //                         // Apply case-insensitive search using LOWER() for both column and search term
-    //                         $query->orWhere(DB::raw('LOWER(parent.' . $column . ')'), 'like', '%' . strtolower($search) . '%');
-    //                     }
-    //                 });
-    //             }
-
-
-    //           // Additional filters (optional)
-
-
-    //             if (!empty(request()->get('status'))) {
-    //                 $return = $return->where('parent.status', '=', request()->get('status'));
-    //             }
-
-    //             if (!empty(request()->get('gender'))) {
-    //                 $return = $return->where('parent.gender', '=', request()->get('gender'));
-    //             }
-
-    //     $return = $return->orderBy('parent.id', 'desc')
-    //              ->Paginate(3);
-
-    //     return $return;
-
-    // }
-
-
-    // static public function getSearchStudent()
-    // {
-
-    //     if (!empty(request()->get('id')) || !empty(request()->get('name')) || !empty(request()->get('last_name')) || !empty(request()->get('email'))) {
-
-    //         $return = self::select('users.*', 'class.name as class_name', 'parent.name as parent_name')
-    //             ->join('users as parent', 'parent.id', '=', 'users.parent_id', 'left')
-    //             ->join('class', 'class.id', '=', 'users.class_id', 'left')
-    //             ->where('users.user_type', '=', 3)
-    //             ->where('users.is_delete', '=', 0);
-
-    //         if (!empty(request()->get('id'))) {
-    //             $return = $return->where('users.id', '=', request()->get('id'));
-    //         }
-
-    //         if (!empty(request()->get('name'))) {
-    //             $return = $return->where('users.name', 'like', '%' . request()->get('name') . '%');
-    //         }
-
-    //         if (!empty(request()->get('last_name'))) {
-    //             $return = $return->where('users.last_name', 'like', '%' . request()->get('last_name') . '%');
-    //         }
-
-    //         if (!empty(request()->get('email'))) {
-    //             $return = $return->where('users.email', 'like', '%' . request()->get('email') . '%');
-    //         }
-    //         if (!empty(request()->get('class_id'))) {
-    //             $return = $return->where('users.class_id', request()->get('class_id'));
-    //         }
-
-    //         // Sorting and limiting results
-    //         $return = $return->orderBy('users.id', 'desc')
-    //             ->limit(50)
-    //             ->get();
-
-    //         return $return;
-    //     }
-    // }
-
     static public function getSearchStudent()
     {
         // ✅ If no filters, return an empty collection
@@ -594,7 +458,7 @@ class User extends Authenticatable
 
 
 
-    // static public function getStudentClass($class_id)
+
     // {
     //     return self::select('users.*')
     //         ->where('users.user_type', '=', 3)
@@ -611,14 +475,7 @@ class User extends Authenticatable
     //         ->join('class_subject', 'class_subject.class_id', '=', 'class.id')
     //         ->join('subject', 'subject.id', '=', 'class_subject.subject_id')
     //         ->where('assign_class_teacher.is_delete', 0)
-    //         ->where('assign_class_teacher.status', 0)
-    //         ->where('subject.status', 0)
-    //         ->where('subject.is_delete', 0)
-    //         ->where('class_subject.status', 0)
-    //         ->where('class_subject.is_delete', 0)
-    //         ->where('assign_class_teacher.teacher_id', $teacher_id)
-    //         ->count();
-    // }
+
     public static function getTeacherStudentCount($teacher_id)
     {
         return self::join('class', 'class.id', '=', 'users.class_id')
@@ -706,5 +563,49 @@ class User extends Authenticatable
     public function children()
     {
         return $this->hasMany(User::class, 'parent_id');
+    }
+
+
+
+
+    static public function getPrincipal()
+    {
+        $return = self::select('users.*')
+            ->where('users.user_type', '=', 5)
+            ->where('users.is_delete', '=', 0);
+
+        //  Search Filter
+        $search = request()->get('search');
+        if (!empty($search)) {
+            $return = $return->where(function ($query) use ($search) {
+
+                $query->where(DB::raw('LOWER(CONCAT(users.name, " ", users.last_name))'), 'like', '%' . strtolower($search) . '%')
+                    ->orWhere(DB::raw('LOWER(users.email)'), 'like', '%' . strtolower($search) . '%')
+                    ->orWhere(DB::raw('LOWER(users.gender)'), 'like', '%' . strtolower($search) . '%');
+
+                $columns = DB::getSchemaBuilder()->getColumnListing('users');
+                foreach ($columns as $column) {
+                    if (in_array($column, ['id', 'created_at', 'updated_at'])) continue;
+                    $query->orWhere(DB::raw('LOWER(users.' . $column . ')'), 'like', '%' . strtolower($search) . '%');
+                }
+            });
+        }
+
+        // 🧩 Status Filter
+        if (request()->filled('status')) {
+            $return = $return->where('users.status', request()->get('status'));
+        }
+
+        // 🧩 Gender Filter
+        if (!empty(request()->get('gender'))) {
+            $return = $return->where('users.gender', request()->get('gender'));
+        }
+
+        // 🗓️ Date of Joining Filter
+        if (!empty(request()->get('admission_date'))) {
+            $return = $return->whereDate('users.admission_date', request()->get('admission_date'));
+        }
+
+        return $return->orderBy('users.id', 'desc')->paginate(3);
     }
 }

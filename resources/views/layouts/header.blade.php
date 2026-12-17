@@ -16,7 +16,7 @@
                   <a href="#" class="dropdown-item">
                       <!-- Message Start -->
                       <div class="media">
-                          <img src="{{ url('public/dist/img/user1-128x128.jpg') }}" alt="User Avatar"
+                          <img src="{{ asset('dist/img/user1-128x128.jpg') }}" alt="User Avatar"
                               class="img-size-50 mr-3 img-circle">
                           <div class="media-body">
                               <h3 class="dropdown-item-title">
@@ -33,7 +33,7 @@
                   <a href="#" class="dropdown-item">
                       <!-- Message Start -->
                       <div class="media">
-                          <img src="{{ url('public/dist/img/user8-128x128.jpg') }}" alt="User Avatar"
+                          <img src="{{ asset('dist/img/user8-128x128.jpg') }}" alt="User Avatar"
                               class="img-size-50 img-circle mr-3">
                           <div class="media-body">
                               <h3 class="dropdown-item-title">
@@ -50,7 +50,7 @@
                   <a href="#" class="dropdown-item">
                       <!-- Message Start -->
                       <div class="media">
-                          <img src="{{ url('public/dist/img/user3-128x128.jpg') }}" alt="User Avatar"
+                          <img src="{{ asset('dist/img/user3-128x128.jpg') }}" alt="User Avatar"
                               class="img-size-50 img-circle mr-3">
                           <div class="media-body">
                               <h3 class="dropdown-item-title">
@@ -153,6 +153,13 @@
                               class="nav-link @if (Request::segment(2) == 'teacher') active @endif">
                               <i class="nav-icon fas fa-chalkboard-teacher"></i>
                               <p>Teacher</p>
+                          </a>
+                      </li>
+                      <li class="nav-item">
+                          <a href="{{ url('admin/principal/list') }}"
+                              class="nav-link @if (Request::segment(2) == 'principal') active @endif">
+                              <i class="nav-icon fas fa-chalkboard-teacher"></i>
+                              <p>principal</p>
                           </a>
                       </li>
                       <li class="nav-item">

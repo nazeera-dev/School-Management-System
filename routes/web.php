@@ -15,6 +15,7 @@ use App\Http\Controllers\AssignClassTeacherController;
 use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\CommunicateController;
 use App\Http\Controllers\ExaminationsController;
+use App\Http\Controllers\PrincipalController;
 
 // Public Routes (for login and logout)
 Route::get('/', [AuthController::class, 'login']);
@@ -50,6 +51,14 @@ Route::group(['middleware' => 'admin'], function () {
     Route::post('admin/teacher/edit/{id}', [TeacherController::class, 'update']);
     Route::get('admin/teacher/delete/{id}', [TeacherController::class, 'delete']);
 
+    // Principal
+    Route::get('admin/principal/list', [PrincipalController::class, 'list']);
+    Route::get('admin/principal/edit/{id}', [PrincipalController::class, 'edit']);
+    Route::get('admin/principal/add', [PrincipalController::class, 'add']);
+    Route::post('admin/principal/add', [PrincipalController::class, 'insert']);
+    Route::post('admin/principal/edit/{id}', [PrincipalController::class, 'update']);
+    Route::post('admin/principal/edit/{id}', [PrincipalController::class, 'delete']);
+  
     // student
     Route::get('admin/student/list', [StudentController::class, 'list']);
     Route::get('admin/student/add', [StudentController::class, 'add']);
@@ -246,4 +255,40 @@ Route::group(['middleware' => 'parent'], function () {
     Route::get('parent/my_student/my_exam_result/{student_id}', [ExaminationsController::class, 'ParentMyExamResult']);
     Route::get('parent/my_exam_result/print', [ExaminationsController::class, 'MyExamResultPrint']);
     Route::get('parent/my_notice_board', [CommunicateController::class, 'MyNoticeBoardParent']);
+});
+
+Route::group(['middleware' => 'principal'], function () {
+    // Admin Dashboard
+
+    Route::get('principal/dashboard', [DashboardController::class, 'dashboard']);
+ 
+
+    // Route::get('teacher/change_password', [UserController::class, 'change_password']);
+    // Route::post('teacher/change_password', [UserController::class, 'change_password']);
+    // Route::post('teacher/change_password', [UserController::class, 'update_change_password']);
+
+    // Route::get('teacher/my_account', [UserController::class, 'MyAccount']);
+    // Route::post('teacher/my_account', [UserController::class, 'UpdateMyAccount']);
+
+    // Route::get('teacher/my_student', [StudentController::class, 'MyStudent']);
+    // Route::get('teacher/student/edit/{id}', [StudentController::class, 'EditStudent'])->name('teacher.student.edit');
+    // Route::post('teacher/student/update/{id}', [StudentController::class, 'UpdateStudent'])->name('teacher.student.update');
+
+
+    // Route::get('teacher/my_class_subject', [AssignClassTeacherController::class, 'MyClassSubject']);
+    // Route::get('teacher/my_exam_timetable', [ExaminationsController::class, 'MyExamTimetableTeacher']);
+    // Route::get('teacher/marks_register', [ExaminationsController::class, 'marks_register_teacher']);
+    // Route::post('teacher/submit_marks_register', [ExaminationsController::class, 'submit_marks_register']);
+    // Route::post('teacher/single_submit_marks_register', [ExaminationsController::class, 'single_submit_marks_register']);
+    // Route::get('teacher/my_exam_result/print', [ExaminationsController::class, 'MyExamResultPrint']);
+    // Route::get('teacher/class_ranking', [ExaminationsController::class, 'class_ranking_teacher']);
+    // Route::get('teacher/class_ranking/pdf', [ExaminationsController::class, 'class_ranking_pdf']);
+
+    // Route::get('teacher/my_notice_board', [CommunicateController::class, 'MyNoticeBoardTeacher']);
+
+    // // Attendance
+    // Route::get('teacher/attendance/student', [AttendanceController::class, 'AttendanceStudentTeacher']);
+    // Route::post('teacher/attendance/student/save', [AttendanceController::class, 'AttendanceStudentSubmit']);
+    // Route::get('teacher/attendance/report', [AttendanceController::class, 'AttendanceReportTeacher']);
+    // Route::post('teacher/attendance/report_export_excel', [AttendanceController::class, 'AttendanceReportTeacherExportExcel']);
 });

@@ -32,6 +32,7 @@ class DashboardController extends Controller
             $data['TotalTeacher'] = User::getTotalUser(2);
             $data['TotalStudent'] = User::getTotalUser(3);
             $data['TotalParent'] = User::getTotalUser(4);
+            $data['TotalPrincipal'] = User::getTotalUser(5);
             $data['TotalExam'] = ExamModel::getTotalExam();
             $data['TotalClass'] = ClassModel::getTotalClass();
             $data['TotalSubject'] = SubjectModel::getTotalSubject();
@@ -118,11 +119,39 @@ class DashboardController extends Controller
             $data['TotalStudent'] = User::getMyStudentCount(Auth::user()->id);
             $data['TotalNotice'] =  NoticeBoardModel::getRecordUserCount(Auth::user()->user_type);
 
-            
+
 
 
 
             return view('parent.dashboard', $data);
+        } else  if (Auth::user()->user_type == 5) {
+
+            $data['TotalAdmin'] = User::getTotalUser(1);
+            $data['TotalTeacher'] = User::getTotalUser(2);
+            $data['TotalStudent'] = User::getTotalUser(3);
+            $data['TotalParent'] = User::getTotalUser(4);
+            $data['TotalPrincipal'] = User::getTotalUser(5);
+            $data['TotalExam'] = ExamModel::getTotalExam();
+            $data['TotalClass'] = ClassModel::getTotalClass();
+            $data['TotalSubject'] = SubjectModel::getTotalSubject();
+
+
+
+            //  Today's attendance summary
+            $today = Carbon::today()->toDateString();
+
+            $data['TodayTotalAttendance'] = StudentAttendanceModel::whereDate('attendance_date', $today)->count();
+            $data['TodayPresent'] = StudentAttendanceModel::whereDate('attendance_date', $today)
+                ->where('attendance_type', 1)
+                ->count();
+            $data['TodayLate'] = StudentAttendanceModel::whereDate('attendance_date', $today)
+                ->where('attendance_type', 2)
+                ->count();
+            $data['TodayAbsent'] = StudentAttendanceModel::whereDate('attendance_date', $today)
+                ->where('attendance_type', 3)
+                ->count();
+
+            return view('principal.dashboard', $data);
         }
     }
 }

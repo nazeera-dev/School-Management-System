@@ -31,7 +31,9 @@ class UserController extends Controller
             return view('student.my_account', $data);
         } elseif (Auth::user()->user_type == 4) {
             return view('parent.my_account', $data);
-        } else {
+        } elseif (Auth::user()->user_type == 5) {
+            return view('parent.my_account', $data);
+        }else {
             // Handle case for other user types (admin, etc.)
             return view('default.my_account', $data);
         }

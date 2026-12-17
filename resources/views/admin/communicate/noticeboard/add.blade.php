@@ -88,7 +88,7 @@
 @endsection
 
 @section('script')
-    <script src="{{ url('public/plugins/summernote/summernote-bs4.min.js') }}"></script>
+    <script src="{{ asset('plugins/summernote/summernote-bs4.min.js') }}"></script>
 
 
 

@@ -8,6 +8,8 @@
 .env
 .env.backup
 .env.production
+.env.*
+!.env.example
 .phpunit.result.cache
 Homestead.json
 Homestead.yaml
@@ -17,3 +19,16 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+# Database backups
+*.sql
+*.sql.gz
+*.sqlite
+*.sqlite3
+*.bak
+# Application logs
+*.log
+
+# Temporary and operating system files
+.DS_Store
+Thumbs.db
+*.tmp
