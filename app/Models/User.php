@@ -63,20 +63,43 @@ class User extends Authenticatable
 
 
 
+    // static public function SearchUser($search)
+    // {
+    //     $return = self::select('users.*')
+    //         ->where(function ($query) use ($search) {
+    //             $query->where('users.name', 'like', '%' . $search . '%')
+    //                 ->orWhere('users.last_name', 'like', '%' . $search . '%');
+    //         })
+    //         ->limit(10)
+    //         ->get();
+
+    //     return $return;
+    // }
+
     static public function SearchUser($search)
     {
+        $search = trim($search);
+
         $return = self::select('users.*')
+            ->where('users.is_delete', '=', 0)
             ->where(function ($query) use ($search) {
+
                 $query->where('users.name', 'like', '%' . $search . '%')
-                    ->orWhere('users.last_name', 'like', '%' . $search . '%');
+
+                    ->orWhere('users.last_name', 'like', '%' . $search . '%')
+
+                    ->orWhere('users.email', 'like', '%' . $search . '%')
+
+                    ->orWhereRaw(
+                        "CONCAT_WS(' ', users.name, users.last_name) LIKE ?",
+                        ['%' . $search . '%']
+                    );
             })
             ->limit(10)
             ->get();
 
         return $return;
     }
-
-
     static public function getAdmin()
     {
         $return = self::select('users.*')
@@ -608,4 +631,14 @@ class User extends Authenticatable
 
         return $return->orderBy('users.id', 'desc')->paginate(3);
     }
+
+
+ public static function getLatestTeachers()
+{
+    return self::select('users.*')
+        ->where('users.user_type', '=', 2) 
+        ->where('users.is_delete', '=', 0)
+       
+
+}
 }

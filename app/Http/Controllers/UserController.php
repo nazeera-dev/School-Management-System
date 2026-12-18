@@ -295,3 +295,5 @@ class UserController extends Controller
         return redirect()->back()->with('success', "Setting Successfully Updated");
     }
 }
+
+ 

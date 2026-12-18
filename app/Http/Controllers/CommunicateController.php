@@ -21,160 +21,279 @@ use Illuminate\Http\Request;
 class CommunicateController extends Controller
 {
 
+
+    // IDENTIFY ADMIN OR PRINCIPAL  
+    private function getRolePrefix()
+    {
+        if (!Auth::check()) {
+            abort(403);
+        }
+
+        if (Auth::user()->user_type == 1) {
+            return 'admin';
+        } elseif (Auth::user()->user_type == 5) {
+            return 'principal';
+        }
+
+        abort(403);
+    }
+
+    // NOTICE BOARD LIST
     public function NoticeBoard()
     {
+        $role = $this->getRolePrefix();
+
         $data['getRecord'] = NoticeBoardModel::getRecord();
         $data['header_title'] = 'Notice Board';
-        return view('admin.communicate.noticeboard.list', $data);
+
+        return view($role . '.communicate.noticeboard.list', $data);
     }
 
+
+    // ADD NOTICE BOARD
     public function AddNoticeBoard()
     {
+        $role = $this->getRolePrefix();
+
         $data['header_title'] = 'Add New Notice Board';
-        return view('admin.communicate.noticeboard.add', $data);
+
+        return view($role . '.communicate.noticeboard.add', $data);
     }
 
+    // INSERT NOTICE BOARD
     public function InsertNoticeBoard(Request $request)
     {
+        $role = $this->getRolePrefix();
+
         $save = new NoticeBoardModel;
+
+        $save->title = $request->title;
+        $save->notice_date = $request->notice_date;
+        $save->publish_date = $request->publish_date;
+        $save->message = strip_tags($request->message);
+        $save->created_by = Auth::user()->id;
+
+        $save->save();
+
+        if (!empty($request->message_to)) {
+
+            foreach ($request->message_to as $message_to) {
+
+                $message = new NoticeBoardMessageModel;
+
+                $message->notice_board_id = $save->id;
+                $message->message_to = $message_to;
+
+                $message->save();
+            }
+        }
+
+        return redirect($role . '/communicate/notice_board')
+            ->with('success', 'Notice successfully created');
+    }
+
+    // EDIT NOTICE BOARD     
+
+    public function EditNoticeBoard($id)
+    {
+        $role = $this->getRolePrefix();
+
+        $data['getRecord'] = NoticeBoardModel::getSingle($id);
+
+        if (empty($data['getRecord'])) {
+            abort(404);
+        }
+
+        $data['header_title'] = 'Edit Notice Board';
+
+        return view($role . '.communicate.noticeboard.edit', $data);
+    }
+
+
+    // UPDATE NOTICE BOARD
+    // ========================================
+
+    public function UpdateNoticeBoard($id, Request $request)
+    {
+        $role = $this->getRolePrefix();
+
+        $save = NoticeBoardModel::getSingle($id);
+
+        if (empty($save)) {
+            abort(404);
+        }
+
         $save->title = $request->title;
         $save->notice_date = $request->notice_date;
         $save->publish_date = $request->publish_date;
         $save->message = strip_tags($request->message);
 
-        $save->created_by = Auth::user()->id;
         $save->save();
 
+        NoticeBoardMessageModel::DeleteRecord($id);
+
         if (!empty($request->message_to)) {
+
             foreach ($request->message_to as $message_to) {
+
                 $message = new NoticeBoardMessageModel;
+
                 $message->notice_board_id = $save->id;
                 $message->message_to = $message_to;
+
                 $message->save();
             }
         }
 
-        return redirect('admin/communicate/notice_board')->with('success', "Notice successfully created");
+        return redirect($role . '/communicate/notice_board')
+            ->with('success', 'Notice Board successfully updated');
     }
 
-
-    public function EditNoticeBoard($id)
-    {
-        $data['getRecord'] = NoticeBoardModel::getSingle($id);
-        $data['header_title'] = 'Edit Notice Board';
-
-        return view('admin.communicate.noticeboard.edit', $data);
-    }
-
-    public function UpdateNoticeBoard($id, Request $request)
-    {
-        $save = NoticeBoardModel::getSingle($id);
-        $save->title         = $request->title;
-        $save->notice_date   = $request->notice_date;
-        $save->publish_date  = $request->publish_date;
-        $save->message       = $request->message;
-        $save->save();
-
-        NoticeBoardMessageModel::DeleteRecord($id);
-
-        if (!empty($request->message_to)) {
-            foreach ($request->message_to as $message_to) {
-                $message = new NoticeBoardMessageModel;
-                $message->notice_board_id = $save->id;
-                $message->message_to      = $message_to;
-                $message->save();
-            }
-        }
-        return redirect('admin/communicate/notice_board')->with('success', 'Notice Board successfully updated');
-    }
-
+    // DELETE NOTICE BOARD
     public function DeleteNoticeBoard($id)
     {
+        $role = $this->getRolePrefix();
+
         $save = NoticeBoardModel::getSingle($id);
-        $save->delete();
+
+        if (empty($save)) {
+            abort(404);
+        }
 
         NoticeBoardMessageModel::DeleteRecord($id);
 
-        return redirect()->back()->with('success', 'Notice Board successfully deleted');
+        $save->delete();
+
+        return redirect($role . '/communicate/notice_board')
+            ->with('success', 'Notice Board successfully deleted');
     }
 
 
-
-
-
-
+    // SEND EMAIL PAGE
     public function SendEmail()
     {
+        $role = $this->getRolePrefix();
+
         $data['header_title'] = 'Send Email';
-        return view('admin.communicate.send_email', $data);
+
+        return view($role . '.communicate.send_email', $data);
     }
+
+
+
+    // SEARCH USER
+    // ========================================
 
     public function SearchUser(Request $request)
     {
-        $json = array();
+        $this->getRolePrefix();
+
+        $json = [];
 
         if (!empty($request->search)) {
+
             $getUser = User::SearchUser($request->search);
 
             foreach ($getUser as $value) {
+
                 $type = '';
+
                 if ($value->user_type == 1) {
                     $type = 'Admin';
-                } else if ($value->user_type == 2) {
+                } elseif ($value->user_type == 2) {
                     $type = 'Teacher';
-                } else if ($value->user_type == 3) {
+                } elseif ($value->user_type == 3) {
                     $type = 'Student';
-                } else if ($value->user_type == 4) {
+                } elseif ($value->user_type == 4) {
                     $type = 'Parent';
+                } elseif ($value->user_type == 5) {
+                    $type = 'Principal';
                 }
 
-                $name = $value->name . ' ' . $value->last_name . '-' . $type;
-                $json[] = ['id' => $value->id, 'text' => $name];
+                $name = $value->name . ' ' .
+                    $value->last_name . ' - ' .
+                    $value->email . ' (' . $type . ')';
+
+                $json[] = [
+                    'id' => $value->id,
+                    'text' => $name
+                ];
             }
         }
 
-        echo json_encode($json);
+        return response()->json($json);
     }
+
+
+    // SEND EMAIL TO USERS
 
     public function SendEmailUser(Request $request)
     {
-        // dd($request->all());
-        if (!empty($request->user_id)) {
-            $user = User::getSingle($request->user_id);  // Retrieve user by ID
-            // $user->send_message = $request->message;
-            $message = preg_replace('/<br\s*\/?>/i', "\n", $request->message);
+        $this->getRolePrefix();
 
-            // Step 2: Remove any remaining HTML tags
+        // Send email to an individual user
+
+        if (!empty($request->user_id)) {
+
+            $user = User::getSingle($request->user_id);
+
+            if (empty($user)) {
+                return redirect()->back()
+                    ->with('error', 'User not found');
+            }
+
+            $message = preg_replace(
+                '/<br\s*\/?>/i',
+                "\n",
+                $request->message
+            );
+
             $user->send_message = strip_tags($message);
             $user->send_subject = $request->subject;
 
-            // Send email to the single user
-            Mail::to($user->email)->send(new SendEmailUserMail($user));
+            Mail::to($user->email)
+                ->send(new SendEmailUserMail($user));
         }
 
+        // Send email according to user type
+
         if (!empty($request->message_to)) {
+
             foreach ($request->message_to as $user_type) {
-                $getUser = User::getUser($user_type);  // Retrieve users by type
+
+                $getUser = User::getUser($user_type);
+
                 foreach ($getUser as $user) {
 
-                    $message = preg_replace('/<br\s*\/?>/i', "\n", $request->message);
+                    $message = preg_replace(
+                        '/<br\s*\/?>/i',
+                        "\n",
+                        $request->message
+                    );
 
-                    // Step 2: Remove any remaining HTML tags
                     $user->send_message = strip_tags($message);
                     $user->send_subject = $request->subject;
 
-                    // Send email to each user
-                    Mail::to($user->email)->send(new SendEmailUserMail($user));
+                    Mail::to($user->email)
+                        ->send(new SendEmailUserMail($user));
                 }
             }
         }
 
-        // Redirect back with success message
-        return redirect()->back()->with('success', 'Mail successfully sent');
+        if (
+            empty($request->user_id) &&
+            empty($request->message_to)
+        ) {
+
+            return redirect()->back()
+                ->with('error', 'Please select a recipient');
+        }
+
+        return redirect()->back()
+            ->with('success', 'Mail successfully sent');
     }
 
-    // If no user_id is provided, return an error message
-    // return redirect()->back()->with('error', 'User not found');
+
 
 
     //student side
@@ -197,7 +316,7 @@ class CommunicateController extends Controller
 
         return view('teacher.my_notice_board', $data);
     }
-    
+
     public function MyNoticeBoardParent()
     {
         $data['getRecord'] = NoticeBoardModel::getRecordUser(Auth::user()->user_type);

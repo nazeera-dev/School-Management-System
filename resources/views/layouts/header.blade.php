@@ -149,19 +149,20 @@
                           </a>
                       </li>
                       <li class="nav-item">
-                          <a href="{{ url('admin/teacher/list') }}"
-                              class="nav-link @if (Request::segment(2) == 'teacher') active @endif">
-                              <i class="nav-icon fas fa-chalkboard-teacher"></i>
-                              <p>Teacher</p>
-                          </a>
-                      </li>
-                      <li class="nav-item">
                           <a href="{{ url('admin/principal/list') }}"
                               class="nav-link @if (Request::segment(2) == 'principal') active @endif">
                               <i class="nav-icon fas fa-chalkboard-teacher"></i>
                               <p>principal</p>
                           </a>
                       </li>
+                      <li class="nav-item">
+                          <a href="{{ url('admin/teacher/list') }}"
+                              class="nav-link @if (Request::segment(2) == 'teacher') active @endif">
+                              <i class="nav-icon fas fa-chalkboard-teacher"></i>
+                              <p>Teacher</p>
+                          </a>
+                      </li>
+
                       <li class="nav-item">
                           <a href="{{ url('admin/student/list') }}"
                               class="nav-link @if (Request::segment(2) == 'student') active @endif">
@@ -176,12 +177,6 @@
                               <p>Parent</p>
                           </a>
                       </li>
-
-
-
-
-
-
 
                       <li class="nav-item @if (Request::segment(2) == 'class' ||
                               Request::segment(2) == 'subject' ||
@@ -584,6 +579,69 @@
                               class="nav-link @if (Request::segment(2) == 'change_password') active @endif">
                               <i class="nav-icon fas fa-key"></i>
                               <p>Change Password</p>
+                          </a>
+                      </li>
+                  @elseif (Auth::user()->user_type == 5)
+                      <li class="nav-item">
+                          <a href="{{ url('principal/dashboard') }}"
+                              class="nav-link @if (Request::segment(2) == 'dashboard') active @endif">
+                              <i class="nav-icon fas fa-tachometer-alt"></i>
+                              <p>Dashboard</p>
+                          </a>
+                      </li>
+
+                      <li class="nav-item">
+                          <a href="{{ url('principal/list') }}"
+                              class="nav-link @if (Request::segment(2) == 'principal') active @endif">
+                              <i class="nav-icon fas fa-chalkboard-teacher"></i>
+                              <p>principal</p>
+                          </a>
+                      </li>
+                      <li class="nav-item @if (Request::segment(2) == 'communicate') menu-is-opening  menu-open @endif">
+                          <a href="#" class="nav-link @if (Request::segment(2) == 'communicate') active @endif">
+                              <i class="nav-icon fas fa-comments"></i>
+                              <p>
+                                  Communicate
+                                  <i class="fas fa-angle-left right"></i>
+                              </p>
+                          </a>
+                          <ul class="nav nav-treeview">
+                              <li class="nav-item">
+                                  <a href="{{ url('principal/communicate/notice_board') }}"
+                                      class="nav-link @if (Request::segment(3) == 'notice_board') active @endif">
+                                      <i class="far fa-circle nav-icon"></i>
+                                      <p>Notice Board</p>
+                                  </a>
+                              </li>
+                          </ul>
+                          <ul class="nav nav-treeview">
+                              <li class="nav-item">
+                                  <a href="{{ url('principal/communicate/send_email') }}"
+                                      class="nav-link @if (Request::segment(3) == 'send_email') active @endif">
+                                      <i class="far fa-circle nav-icon"></i>
+                                      <p>Send Email</p>
+                                  </a>
+                              </li>
+                          </ul>
+                      </li>
+                      <li class="nav-item">
+                          <a href="{{ url('principal/my_account') }}"
+                              class="nav-link @if (Request::segment(2) == 'my_account') active @endif">
+                              <i class="nav-icon fas fa-user-circle"></i>
+                              <p>My Account</p>
+                          </a>
+                      </li>
+                      <li class="nav-item">
+                          <a href="{{ url('profile/change_password') }}"
+                              class="nav-link @if (Request::segment(2) == 'change_password') active @endif">
+                              <i class="nav-icon fas fa-key"></i>
+                              <p>Change Password</p>
+                          </a>
+                      </li>
+                      <li class="nav-item">
+                          <a href="{{ url('principal/setting') }}" class="nav-link">
+                              <i class="nav-icon fas fa-tools"></i>
+                              <p>Settings</p>
                           </a>
                       </li>
                   @endif

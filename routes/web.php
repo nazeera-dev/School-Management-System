@@ -58,7 +58,7 @@ Route::group(['middleware' => 'admin'], function () {
     Route::post('admin/principal/add', [PrincipalController::class, 'insert']);
     Route::post('admin/principal/edit/{id}', [PrincipalController::class, 'update']);
     Route::post('admin/principal/edit/{id}', [PrincipalController::class, 'delete']);
-  
+
     // student
     Route::get('admin/student/list', [StudentController::class, 'list']);
     Route::get('admin/student/add', [StudentController::class, 'add']);
@@ -258,37 +258,32 @@ Route::group(['middleware' => 'parent'], function () {
 });
 
 Route::group(['middleware' => 'principal'], function () {
-    // Admin Dashboard
-
     Route::get('principal/dashboard', [DashboardController::class, 'dashboard']);
- 
+    Route::get('profile/change_password', [UserController::class, 'change_password']);
+    Route::post('profile/change_password', [UserController::class, 'change_password']);
+    Route::post('profile/change_password', [UserController::class, 'update_change_password']);
 
-    // Route::get('teacher/change_password', [UserController::class, 'change_password']);
-    // Route::post('teacher/change_password', [UserController::class, 'change_password']);
-    // Route::post('teacher/change_password', [UserController::class, 'update_change_password']);
+    Route::get('principal/my_account', [UserController::class, 'MyAccount']);
+    Route::post('principal/my_account', [UserController::class, 'UpdateMyAccount']);
 
-    // Route::get('teacher/my_account', [UserController::class, 'MyAccount']);
-    // Route::post('teacher/my_account', [UserController::class, 'UpdateMyAccount']);
+    Route::get('principal/setting', [UserController::class, 'Setting']);
+    Route::post('principal/setting', [UserController::class, 'UpdateSetting']);
 
-    // Route::get('teacher/my_student', [StudentController::class, 'MyStudent']);
-    // Route::get('teacher/student/edit/{id}', [StudentController::class, 'EditStudent'])->name('teacher.student.edit');
-    // Route::post('teacher/student/update/{id}', [StudentController::class, 'UpdateStudent'])->name('teacher.student.update');
+     //communicate
+    Route::get('principal/communicate/send_email', [CommunicateController::class, 'SendEmail']);
+    Route::post('principal/communicate/send_email', [CommunicateController::class, 'SendEmailUser']);
+    Route::get('principal/communicate/search_user', [CommunicateController::class, 'SearchUser']);
+
+    Route::get('principal/communicate/notice_board', [CommunicateController::class, 'NoticeBoard']);
+    Route::get('principal/communicate/notice_board/add', [CommunicateController::class, 'AddNoticeBoard']);
+    Route::post('principal/communicate/notice_board/add', [CommunicateController::class, 'InsertNoticeBoard']);
+    Route::get('principal/communicate/notice_board/edit/{id}', [CommunicateController::class, 'EditNoticeBoard']);
+    Route::post('principal/communicate/notice_board/edit/{id}', [CommunicateController::class, 'UpdateNoticeBoard']);
+    Route::get('principal/communicate/notice_board/delete/{id}', [CommunicateController::class, 'DeleteNoticeBoard']);
 
 
-    // Route::get('teacher/my_class_subject', [AssignClassTeacherController::class, 'MyClassSubject']);
-    // Route::get('teacher/my_exam_timetable', [ExaminationsController::class, 'MyExamTimetableTeacher']);
-    // Route::get('teacher/marks_register', [ExaminationsController::class, 'marks_register_teacher']);
-    // Route::post('teacher/submit_marks_register', [ExaminationsController::class, 'submit_marks_register']);
-    // Route::post('teacher/single_submit_marks_register', [ExaminationsController::class, 'single_submit_marks_register']);
-    // Route::get('teacher/my_exam_result/print', [ExaminationsController::class, 'MyExamResultPrint']);
-    // Route::get('teacher/class_ranking', [ExaminationsController::class, 'class_ranking_teacher']);
-    // Route::get('teacher/class_ranking/pdf', [ExaminationsController::class, 'class_ranking_pdf']);
 
-    // Route::get('teacher/my_notice_board', [CommunicateController::class, 'MyNoticeBoardTeacher']);
 
-    // // Attendance
-    // Route::get('teacher/attendance/student', [AttendanceController::class, 'AttendanceStudentTeacher']);
-    // Route::post('teacher/attendance/student/save', [AttendanceController::class, 'AttendanceStudentSubmit']);
-    // Route::get('teacher/attendance/report', [AttendanceController::class, 'AttendanceReportTeacher']);
-    // Route::post('teacher/attendance/report_export_excel', [AttendanceController::class, 'AttendanceReportTeacherExportExcel']);
+
+
 });
